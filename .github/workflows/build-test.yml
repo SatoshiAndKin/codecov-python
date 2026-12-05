@@ -2,7 +2,7 @@ name: Python package
 
 on:
   push:
-    branches: [master]
+    branches: ["**"]
   pull_request:
     branches: [master]
 
@@ -17,6 +17,6 @@ jobs:
   build:
     permissions:
       contents: read
-    uses: SatoshiAndKin/codecov-python/.github/workflows/build-test-reviewed-linux.yml@e77d451935a8e73633f7a7a13931e02a4c1e4730
+    uses: ./.github/workflows/build-test-reviewed-linux.yml
     secrets:
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      CODECOV_TOKEN: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && secrets.CODECOV_TOKEN || '' }}
