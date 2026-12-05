@@ -13,8 +13,8 @@ jobs:
     name: Native tests (${{ matrix.python }})
     if: github.repository == 'SatoshiAndKin/codecov-python'
     runs-on:
-      group: ski-ci-public-linux
-      labels: ski-kvm-public-pr
+      group: ski-ci-public-tests
+      labels: ski-kvm-public-tests
     permissions:
       contents: read
     strategy:
@@ -92,8 +92,8 @@ jobs:
     if: ${{ !cancelled() }}
     needs: test
     runs-on:
-      group: ski-ci-public-linux
-      labels: ski-kvm-public-pr
+      group: ski-ci-public-tests
+      labels: ski-kvm-public-tests
     steps:
       - name: Require every fixed matrix version to pass
         shell: bash
