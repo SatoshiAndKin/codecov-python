@@ -9,7 +9,7 @@ reinstall:
 	python setup.py install
 
 test:
-	python -m pytest tests/test.py --cov=codecov
+	python -m pytest -x tests/test.py --cov=codecov
 
 format:
 	black . -v -t py38 --check --diff
